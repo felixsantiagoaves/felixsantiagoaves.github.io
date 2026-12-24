@@ -1,41 +1,32 @@
-# Hoja A4 de la base triangular (prisma): caras de 95 mm + solapa 12 mm. uso: CAL_FUENTES=... python3 gen_base.py salida.pdf
-import sys,os,base64,importlib.util
+# Hoja A4 de la base triangular (prisma). Cara B (visible) en crema; el resto blanco; solapa abajo.
+# uso: python3 gen_base.py salida.pdf
+import sys
 from playwright.sync_api import sync_playwright
-here=os.path.dirname(os.path.abspath(__file__))
-spec=importlib.util.spec_from_file_location('g',here+'/gen_calendario.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
-F=95; FL=12  # cara 95 mm, solapa 12 mm (12+3*95=297)
-CR='#f3ece1'; VD='#2f3a1e'
-html=f'''<!doctype html><meta charset=utf-8><style>{g.fuentes_css()}
+F=95; FL=12            # caras de 95 mm + solapa de 12 mm (3*95+12=297)
+CR='#f3ece1'           # crema del calendario (mismo de las hojas)
+G='#c9c9c9'            # gris muy claro para pliegues y rótulos
+yA=0; yB=F; yC=2*F; yS=3*F   # inicio de cara A, B, C y solapa
+html=f'''<!doctype html><meta charset=utf-8><style>
 @page{{size:210mm 297mm;margin:0}}*{{box-sizing:border-box;margin:0}}
-body{{width:210mm;height:297mm;background:{CR};position:relative;font-family:Corm,serif;color:{VD};-webkit-print-color-adjust:exact}}
-.p{{position:absolute;left:0;width:210mm;height:{F}mm}}
-.fl{{position:absolute;left:0;top:0;width:210mm;height:{FL}mm;background:#e4d9c6}}
-.t{{position:absolute;font:600 2.6mm 'Corm';letter-spacing:.35em;text-transform:uppercase;opacity:.75}}
-.ln{{position:absolute;left:0;width:210mm;border-top:.25mm dashed {VD}}}
-.ln.m{{border-top:.25mm dashed #9a3a22}}
-.lo{{width:12mm;height:18mm;background:{VD};-webkit-mask:url({g.logo()}) center/contain no-repeat;mask:url({g.logo()}) center/contain no-repeat}}
-.pf{{position:absolute;left:0;width:210mm;border-top:.25mm solid #9a3a22}}
-.h{{position:absolute;width:3mm;height:3mm;border:.3mm solid #9a3a22;border-radius:50%}}
+body{{width:210mm;height:297mm;background:#fff;position:relative;font-family:Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.b{{position:absolute;left:0;top:{yB}mm;width:210mm;height:{F}mm;background:{CR}}}
+.ln{{position:absolute;left:0;width:210mm;border-top:.12mm solid {G}}}
+.tk{{position:absolute;width:5mm;border-top:.2mm solid #b5b5b5}}
+.t{{position:absolute;left:8mm;font-size:2.3mm;letter-spacing:.25em;text-transform:uppercase;color:{G}}}
+.d{{position:absolute;width:12mm;border-top:.12mm solid {G}}}
 </style>
-<div class=fl></div>
-<div class=t style="top:{FL/2-1.3}mm;left:14mm">Solapa · pegar por dentro, sobre el borde inferior de la base</div>
-<div class=ln style="top:{FL}mm"></div>
-<div class=p style="top:{FL}mm"></div>
-<div class=t style="top:{FL+14}mm;left:14mm">Cara frontal · acá van las hojas</div>
-<div class=pf style="top:{FL+6}mm;border-top-style:dotted"></div>
-<div class=t style="top:{FL+8.5}mm;left:14mm;color:#9a3a22;font-size:2.2mm;letter-spacing:.2em;opacity:1">Línea de perforado (6 mm del borde) · ajustar al anillo</div>
-<div class=ln style="top:{FL+F}mm"></div>
-<div class=p style="top:{FL+F}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2mm">
-<div class=lo></div><div style="font:600 5.2mm Corm;letter-spacing:.4em;text-indent:.4em">FÉLIX SANTIAGO · AVES</div>
-<div style="font:italic 500 5mm Corm">Calendario de escritorio 2027</div>
-<div style="font:italic 400 4mm Corm;opacity:.85">felixsantiago.com.ar</div></div>
-<div class=t style="top:{FL+F+2}mm;left:14mm">Cara trasera</div>
-<div class=ln style="top:{FL+2*F}mm"></div>
-<div class=t style="top:{FL+2*F+2}mm;left:14mm">Base · apoya sobre el escritorio</div>
-<div class=t style="bottom:3mm;left:14mm;font-size:2.2mm;letter-spacing:.2em">Guías: línea punteada = doblar (hundir con regla antes) · imprimir A4 al 100 % · cartulina 250–300 g</div>
+<div class=b></div>
 '''
-# cuatro marcas de perforado sugeridas (centradas): posiciones ejemplo
-for x in (30,105-1.5,180-3): html+=f'<div class=h style="left:{x}mm;top:{FL+6-1.5}mm"></div>'
+for y in (yB,yC,yS):
+    html+=f'<div class=ln style="top:{y}mm"></div><div class=tk style="top:{y}mm;left:0"></div><div class=tk style="top:{y}mm;right:0"></div>'
+html+=f'''<div class=t style="top:{yA+4}mm">Cara A · atrás</div>
+<div class=t style="top:{yC+4}mm">Cara C · apoyo</div>
+<div class=t style="top:{yS+4.2}mm">Solapa · pegar por dentro, bajo el borde de la cara A</div>
+<div class=t style="top:{yS+FL+1}mm;display:none"></div>
+<div class=d style="top:{yS+FL/2-6}mm;left:-3mm;transform:rotate(-45deg);transform-origin:left;display:none"></div>'''
+# cortes diagonales de las esquinas de la solapa (marcas sutiles): 45 grados, 8 mm
+html+=f'<svg style="position:absolute;left:0;top:{yS}mm" width="210mm" height="{FL}mm" viewBox="0 0 210 {FL}"><g stroke="#b5b5b5" stroke-width=".2" fill="none"><path d="M0 {FL-8}L8 {FL}"/><path d="M210 {FL-8}L202 {FL}"/></g></svg>'
+html+=f'<div class=t style="bottom:-0mm;display:none"></div>'
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page();pg.set_content(html);pg.wait_for_timeout(300)
+    b=p.chromium.launch();pg=b.new_page();pg.set_content(html);pg.wait_for_timeout(200)
     pg.pdf(path=sys.argv[1],width='210mm',height='297mm',print_background=True);b.close()

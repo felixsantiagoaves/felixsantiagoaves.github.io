@@ -79,3 +79,6 @@ Pendiente: definir imprenta/casa y tipo de anillado (arriba, banda libre 12 mm).
 - Base: prisma de una sola hoja A4 (cartulina 250–300 g): solapa 12 mm + 3 caras de 95 mm (frontal, trasera, base). `gen_base.py` → `base-triangular-A4.pdf`. Hojas ancladas arriba en el vértice; perforado a 6 mm del borde (ajustar al anillo).
 - Render/animación: `render3d/` (three.js, requiere `npm i three@0.160.0`, tiras en `tex/p00..p12.jpg`, servidor http local; `frames.py` saca frames y stills; ffmpeg arma el mp4). Los medios (mp4/png/pdf) viven en la carpeta de su PC, no en el repo.
 - Detalle a validar con una maqueta real: las hojas (99 mm) sobresalen ~4 mm por arriba del vértice (dentro de la banda libre de 12 mm) para que la base de la hoja apoye en el borde de la cara de 95 mm.
+
+## Base v2 (24/12)
+- Molde A4 (`gen_base.py`): de arriba a abajo cara A (atrás), cara B (visible, crema #f3ece1, resto blanco), cara C (apoyo) y solapa de 12 mm ABAJO (se pega por dentro bajo el borde de la cara A). Pliegues con línea gris muy clara + marcas cortas en los bordes; esquinas de la solapa con corte diagonal marcado.
