@@ -492,8 +492,26 @@ def halcon_peregrino():
     return svg('Halcón Peregrino', css((112, 130), (194, 200), root_o=(150, 265), tf=1.3), f'<g transform="translate(0,-10)">{legs}{tl}{cu}{wg}{hd}</g>')
 
 
+# ───────────────────────── Gaviota Capucho Gris (Chroicocephalus cirrocephalus) ─────────────────────────
+def gaviota_capucho_gris():
+    legs = patas([((136, 236), 130), ((160, 238), 156)], '#b5453a', 6.5, toes=(-20, -13, 9))
+    tl = cola('M192 210 C216 218 238 238 250 262 C232 266 208 250 186 226 Z', '#f6f3ee')
+    cd = 'M84 140 C74 182 96 228 138 248 C176 262 214 254 230 230 C242 204 232 164 198 138 C160 116 94 114 84 140 Z'
+    cu = cuerpo(cd, '#f6f3ee', '<path d="M60 190 C96 214 150 246 230 250 L230 270 L60 270 Z" fill="#f1dcd8" opacity=".55"/>')
+    wg = ala('M124 136 C170 124 226 150 254 208 C266 238 272 258 276 274 C240 270 196 246 160 208 C134 180 120 152 124 136 Z', '#9ca6af',
+             '<path d="M232 210 C248 234 262 256 276 274 C258 272 238 264 222 250 Z" fill="#26292d"/>'
+             '<path d="M214 200 C222 214 230 226 238 238" stroke="#f6f3ee" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    hd = cabeza(106, 106, 32, '#f6f3ee',
+                '<path d="M54 76 C76 56 124 62 144 86 L146 108 C122 116 90 122 66 118 C52 108 48 88 54 76 Z" fill="#a9b2ba"/>'
+                '<path d="M66 118 C92 124 124 116 146 106" stroke="#6f7a84" stroke-width="3" fill="none"/>',
+                'M78 100 C60 100 44 106 36 118 C50 116 64 118 78 122 Z', '#9b2a2a',
+                ojo(92, 98, 4.2, col='#ece8da', lid='#a9b2ba', ring='#b5453a', rr=2.6),
+                post='<circle cx="91" cy="98" r="1.8" fill="#1b120c"/>')
+    return svg('Gaviota Capucho Gris', css((112, 130), (194, 200), root_o=(150, 265), tf=1.2), f'<g transform="translate(0,-10)">{legs}{tl}{cu}{wg}{hd}</g>')
+
+
 MANO = {'crespin': crespin, 'barullero': barullero, 'colorada': colorada, 'pepitero-chico': pepitero_chico, 'atajacaminos-tijera': atajacaminos,
         'aguatero': aguatero, 'pitiayumi': pitiayumi, 'chiricote': chiricote, 'golondrina-ceja-blanca': golondrina,
         'pijui-frente-gris': pijui, 'monterita-de-collar': monterita, 'pepitero-gris': pepitero_gris,
         'inambu-montaraz': inambu_montaraz, 'inambu-silbon': inambu_silbon, 'calandrita': calandrita,
-        'pecho-colorado': pecho_colorado, 'chivi-comun': chivi, 'juan-chiviro': juan_chiviro, 'halcon-peregrino': halcon_peregrino}
+        'pecho-colorado': pecho_colorado, 'chivi-comun': chivi, 'juan-chiviro': juan_chiviro, 'halcon-peregrino': halcon_peregrino, 'gaviota-capucho-gris': gaviota_capucho_gris}

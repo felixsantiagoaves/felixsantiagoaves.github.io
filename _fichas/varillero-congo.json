@@ -22,7 +22,7 @@
  "secciones": [
   {
    "t": "Tres veces, el mismo lugar",
-   "p": "Lo anoté tres veces, las tres en la Laguna Rivero, en Alcira Gigena: el 19 de julio, el 25 y el 31 de octubre de 2026. Las fotos son del 19 de julio."
+   "p": "Lo anoté cuatro veces, las cuatro en la Laguna Rivero, en Alcira Gigena: el 19 de julio, el 25 y el 31 de octubre y el 20 de diciembre de 2026. Las fotos son del 19 de julio."
   },
   {
    "t": "Gorro y babero castaños",
@@ -57,7 +57,7 @@
  "id": 398,
  "apertura": {
   "tipo": "mismo_lugar",
-  "n": 3,
+  "n": 4,
   "lugar": "Laguna Rivero",
   "foto_fecha": "2026-07-19"
  }
